@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Morgan — Web Developer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-mesh"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">alex<span class="dot"></span>dev</a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <p class="hero-greeting">Hello, I'm Alex Morgan</p>
+        <h1 class="hero-title">
+          I build <span class="highlight">digital experiences</span> that people love.
+        </h1>
+        <p class="hero-description">
+          A full-stack web developer specializing in crafting modern, performant, and beautifully designed web applications. Turning complex problems into elegant solutions.
+        </p>
+        <div class="hero-actions">
+          <a href="projects.html" class="btn btn-primary">
+            View My Work
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="contact.html" class="btn btn-secondary">
+            Get In Touch
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-mouse"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- Tech Stack Strip -->
+  <section class="tech-strip">
+    <div class="container">
+      <p class="tech-strip-label">Technologies I Work With</p>
+      <div class="tech-logos">
+        <span class="tech-item">React</span>
+        <span class="tech-item">Next.js</span>
+        <span class="tech-item">Node.js</span>
+        <span class="tech-item">TypeScript</span>
+        <span class="tech-item">Python</span>
+        <span class="tech-item">PostgreSQL</span>
+        <span class="tech-item">AWS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Work -->
+  <section class="featured-section">
+    <div class="container">
+      <span class="section-label">Featured Work</span>
+      <h2 class="section-title">Selected projects.</h2>
+      <p class="section-subtitle">A curated selection of recent work. Each project represents a unique challenge and a thoughtful solution.</p>
+
+      <div class="featured-grid">
+        <a href="projects.html" class="featured-card fade-in">
+          <div class="featured-card-img">
+            <span class="placeholder-icon">🛒</span>
+          </div>
+          <div class="featured-card-body">
+            <p class="featured-card-tag">E-Commerce</p>
+            <h3 class="featured-card-title">NovaMart — Online Marketplace</h3>
+            <p class="featured-card-desc">A full-stack e-commerce platform with real-time inventory, secure payments, and an admin dashboard.</p>
+          </div>
+        </a>
+
+        <a href="projects.html" class="featured-card fade-in">
+          <div class="featured-card-img">
+            <span class="placeholder-icon">📊</span>
+          </div>
+          <div class="featured-card-body">
+            <p class="featured-card-tag">SaaS Dashboard</p>
+            <h3 class="featured-card-title">Pulse Analytics — Data Viz</h3>
+            <p class="featured-card-desc">An interactive analytics dashboard with real-time charts, data filtering, and team collaboration tools.</p>
+          </div>
+        </a>
+
+        <a href="projects.html" class="featured-card fade-in">
+          <div class="featured-card-img">
+            <span class="placeholder-icon">✈️</span>
+          </div>
+          <div class="featured-card-body">
+            <p class="featured-card-tag">Travel</p>
+            <h3 class="featured-card-title">Wanderlust — Travel Planner</h3>
+            <p class="featured-card-desc">AI-powered trip planning app with itinerary generation, booking integration, and social sharing.</p>
+          </div>
+        </a>
+
+        <a href="projects.html" class="featured-card fade-in">
+          <div class="featured-card-img">
+            <span class="placeholder-icon">💬</span>
+          </div>
+          <div class="featured-card-body">
+            <p class="featured-card-tag">Communication</p>
+            <h3 class="featured-card-title">ChatFlow — Messaging App</h3>
+            <p class="featured-card-desc">Real-time messaging platform with channels, threads, file sharing, and video call integration.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <span class="footer-logo">alex.dev</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <p class="footer-copy">&copy; 2026 Alex Morgan. Designed & built with care.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Mobile menu
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('active');
+      links.classList.toggle('open');
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      toggle.classList.remove('active');
+      links.classList.remove('open');
+    }));
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

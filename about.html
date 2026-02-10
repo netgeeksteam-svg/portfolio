@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Alex Morgan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-mesh"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">alex<span class="dot"></span>dev</a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <span class="section-label" style="justify-content: center;">About Me</span>
+      <h1 class="section-title">The person behind<br>the code.</h1>
+      <p class="section-subtitle" style="margin: 16px auto 0;">Passionate about building things that live on the internet — and the occasional side project that probably doesn't need to exist.</p>
+    </div>
+  </header>
+
+  <!-- About Bio Section -->
+  <section class="about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-photo-wrapper fade-in">
+          <div class="about-photo">
+            <!-- Replace with your actual photo: <img src="your-photo.jpg" alt="Alex Morgan" class="about-photo"> -->
+            👨‍💻
+          </div>
+        </div>
+
+        <div class="about-text fade-in">
+          <h3>A developer who cares about design.</h3>
+          <p>
+            I'm Alex Morgan, a full-stack web developer with over 7 years of experience building modern web applications. I started coding in my teens, fell in love with the intersection of logic and creativity, and never looked back.
+          </p>
+          <p>
+            My approach combines clean, maintainable code with thoughtful UI/UX design. I believe every pixel matters and every millisecond of load time counts. I work with startups and established companies alike, bringing ideas to life from concept to deployment.
+          </p>
+          <p>
+            When I'm not coding, you'll find me hiking trails, experimenting with photography, or contributing to open-source projects. I'm a lifelong learner who's always exploring new technologies and pushing the boundaries of what's possible on the web.
+          </p>
+
+          <div class="about-stats">
+            <div class="stat-item">
+              <div class="stat-number">7+</div>
+              <div class="stat-text">Years Experience</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">50+</div>
+              <div class="stat-text">Projects Delivered</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">30+</div>
+              <div class="stat-text">Happy Clients</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="skills-section">
+    <div class="container">
+      <span class="section-label">Skills & Expertise</span>
+      <h2 class="section-title">What I do best.</h2>
+      <p class="section-subtitle">Specialized skills honed over years of solving real-world problems.</p>
+
+      <div class="skills-grid">
+        <div class="skill-card fade-in">
+          <div class="skill-card-icon">⚛️</div>
+          <h4>Frontend Development</h4>
+          <p>Building responsive, interactive UIs with React, Next.js, Vue, and modern CSS. Pixel-perfect execution with a focus on performance.</p>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card-icon">⚙️</div>
+          <h4>Backend Development</h4>
+          <p>Designing robust APIs and server-side applications with Node.js, Python, and Go. Database architecture with PostgreSQL and MongoDB.</p>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card-icon">☁️</div>
+          <h4>Cloud & DevOps</h4>
+          <p>Deploying and scaling applications on AWS, GCP, and Vercel. CI/CD pipelines, Docker, Kubernetes, and infrastructure as code.</p>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card-icon">🎨</div>
+          <h4>UI/UX Design</h4>
+          <p>Creating intuitive user experiences from wireframes to final design. Proficient in Figma, with a strong eye for typography and layout.</p>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card-icon">📱</div>
+          <h4>Mobile Development</h4>
+          <p>Cross-platform mobile apps using React Native and Flutter. Native-feeling experiences with shared codebases.</p>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card-icon">🔒</div>
+          <h4>Security & Performance</h4>
+          <p>Web security best practices, performance optimization, accessibility compliance, and SEO implementation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <span class="footer-logo">alex.dev</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <p class="footer-copy">&copy; 2026 Alex Morgan. Designed & built with care.</p>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+    });
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => { toggle.classList.toggle('active'); links.classList.toggle('open'); });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { toggle.classList.remove('active'); links.classList.remove('open'); }));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
